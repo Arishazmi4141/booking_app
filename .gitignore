@@ -1,0 +1,28 @@
+# --- Secrets: never commit the live config (has the DB password) ---
+config/config.php
+
+# --- Logs (emails, reset links, errors) ---
+logs/*.log
+
+# --- User uploads: personal data incl. ID documents (keep folders, not contents) ---
+uploads/providers/*
+uploads/private/*
+uploads/private/documents/*
+!uploads/.htaccess
+!uploads/**/.htaccess
+!uploads/providers/index.html
+
+# --- Database backups (may hold real data) ---
+booking@1937admin/database/backup/*
+!booking@1937admin/database/backup/.htaccess
+
+# --- Not part of the app ---
+.github/
+.claude/
+
+# --- OS / editor junk ---
+Thumbs.db
+desktop.ini
+*.swp
+*.bak
+*.orig

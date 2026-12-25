@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------------------
+# booking_app — root Apache rules
+# ---------------------------------------------------------------------------
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Friendly "page not found" page (also hides which hidden folders/files exist)
+ErrorDocument 404 /booking_app/404.php
+
+# Block files that must never be downloaded (SQL dumps, logs, docs, backups, config samples)
+<FilesMatch "(?i)\.(sql|log|md|ini|sh|bak|old|orig|swp|dist|env|lock|json|yml|yaml)$">
+    Require all denied
+</FilesMatch>
+
+# Block the IDE/tool folder that is not part of the app
+RedirectMatch 404 ^/booking_app/\.github(/|$)
+
+# Security headers for static files (PHP pages also send them from functions/security.php)
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header unset X-Powered-By
+</IfModule>
