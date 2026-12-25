@@ -1,5 +1,6 @@
 # --- Secrets: never commit the live config (has the DB password) ---
 config/config.php
+config/config.sample.php
 
 # --- Logs (emails, reset links, errors) ---
 logs/*.log
